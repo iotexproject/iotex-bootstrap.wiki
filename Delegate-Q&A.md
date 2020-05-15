@@ -1,11 +1,12 @@
 ## Q: Node is not producing block
-First please check if node height is still increasing or not, if so please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/Delegate-Q&A#q-node-is-not-producing-block-but-node-height-is-increasing), if not please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/_new#q-node-height-is-not-increasing).
+First please check if node height is still increasing or not, if so please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/Delegate-Q&A#q-node-is-not-producing-block-but-node-height-is-increasing), if not please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/Delegate-Q&A#q-node-height-is-not-increasing).
 
 
 ## Q: Node is not producing block, but node height is increasing
 First make sure, you are selected in current epoch as block producers. You can check through `ioctl node delegate`
 
-If you are elected as block producers, please check if your node is keeping up to current chain tip height. If not you can downlowd latest snapshot to speed up the catch up process.
+If you are elected as block producers, please check if your node is keeping up to current chain tip height. If not you can download latest snapshot to speed up the catch up process.
+
 If you are elected and your node is keeping up to chain tip height, probably your operator private key you set in config is not the same one you set in [member.iotex.io](member.iotex.io) delegate configuration. You should set it in config.yaml and restart your node:
 ```
 chain:
