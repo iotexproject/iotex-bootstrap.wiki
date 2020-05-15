@@ -1,5 +1,5 @@
 ## Q: Node is not producing block
-First please check if node height is still increasing or not, if so please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/_new#q-node-is-not-producing-block-but-node-height-is-increasing), if not please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/_new#q-node-height-is-not-increasing).
+First please check if node height is still increasing or not, if so please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/Delegate-Q&A#q-node-is-not-producing-block-but-node-height-is-increasing), if not please jump to [here](https://github.com/iotexproject/iotex-bootstrap/wiki/_new#q-node-height-is-not-increasing).
 
 
 ## Q: Node is not producing block, but node height is increasing
