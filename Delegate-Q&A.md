@@ -3,7 +3,10 @@ First please check if node height is still increasing or not, if so please jump 
 
 
 ## Q: Node is not producing block, but node height is increasing
-In this case, probably your operator private key you set in config is not the same one you set in [member.iotex.io](member.iotex.io) delegate configuration. You should set it in config.yaml and restart your node:
+First make sure, you are selected in current epoch as block producers. You can check through `ioctl node delegate`
+
+If you are elected as block producers, please check if your node is keeping up to current chain tip height. If not you can downlowd latest snapshot to speed up the catch up process.
+If you are elected and your node is keeping up to chain tip height, probably your operator private key you set in config is not the same one you set in [member.iotex.io](member.iotex.io) delegate configuration. You should set it in config.yaml and restart your node:
 ```
 chain:
   producerPrivKey: <SET YOUR PRIVATE KEY HERE>
