@@ -76,9 +76,7 @@ Please make sure your node is running the latest version and use correct configu
 
 ## Q: What if I see log like this? (1)
 ```
-{"level":"error","ts":1589533609.2316854,"caller":"itx/server.go:214","msg":"Error when serving performance profiling data.","ioAddr":"io1ddjluttkzljqfgdtcz9eu3r3s832umy7ylx0ts","netwo
-rkAddr":"0.0.0.0:4689","error":"http: Server closed"}
-{"level":"error","ts":1589533609.2320683,"caller":"go-p2p@v0.2.12/p2p.go:449","msg":"Error when subscribing a broadcast message.","ioAddr":"io1ddjluttkzljqfgdtcz9eu3r3s832umy7ylx0ts","
-networkAddr":"0.0.0.0:4689","error":"subscription cancelled by calling sub.Cancel()"}"
+"msg":"Error when serving performance profiling data.", "error":"http: Server closed"}
+"msg":"Error when subscribing a broadcast message.", "error":"subscription cancelled by calling sub.Cancel()"
 ```
-This is a Normal log message you shall see, when node stop/restart. There is nothing special about this log itself. It is more important what cause the node to stop/restart. It could be your maintenance engineer restart it. So please check the logs Before this log to get better understanding/
+This is a Normal log message you shall see, when node stop/restart. There is nothing special about this log itself. It is more important what cause the node to stop/restart. It could be your maintenance engineer restart it. So please check the logs Before this log to get better understanding
