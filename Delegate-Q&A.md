@@ -26,14 +26,16 @@ Please check log against following error digests, if your issues still cannot be
 
 ## Q: What if I see log like this when node height is not increasing (1)
 ```
-Failed to new config. {error 25 0  failed to unmarshal YAML config to struct: yaml: unmarshal errors:...}
+Failed to new config.
+{error 25 0  failed to unmarshal YAML config to struct: yaml: unmarshal errors:...}
 ```
-Your config.yaml or genesis.yaml is not format correctly. Please check these files. Easy way is download again from [iotex-bootstrap](https://github.com/iotexproject/iotex-bootstrap) and change private key and external ip to yours.
+Your config.yaml or genesis.yaml is not formatted correctly. Please check these files if you have a typo or an indent error. Easy way is download again from [iotex-bootstrap](https://github.com/iotexproject/iotex-bootstrap) and change private key and external ip to yours, then restart node.
 
 
 ## Q: What if I see log like this when node height is not increasing (2)
 ```
-Failed to new config. {error 25 0 error when constructing a xxx in yaml: error applying options: read /etc/iotex/xxx.yaml: ...}
+Failed to new config.
+{error 25 0 error when constructing a xxx in yaml: error applying options: read /etc/iotex/xxx.yaml: ...}
 ```
 ```
 open /var/data/XXXX.db: no such file or directory: DB I/O operation error
@@ -42,19 +44,20 @@ Make sure you set your env var $IOTEX_HOME correctly.
 
 Make sure your mount all the files and paths correctly when you run docker($IOTEX_HOME/data, $IOTEX_HOME/etc/config.yaml, $IOTEX_HOME/etc/genesis.yaml).
 
-In data folder, you should have these db files:  `candidate.index.db chain.db consensus.db index.db poll.db trie.db`
+In data folder, you should have these db files:  `candidate.index.db chain.db consensus.db index.db poll.db trie.db`. If you miss any of them, please download the latest snapshot.
 
 
 ## Q: What if I see log like this when node height is not increasing (3)
 ```
-"msg":"Finished indexing blocks up to"
+"Finished indexing blocks up to"
 ```
-This is because node is blocked on indexing. You can either wait the indexing catch up to your node's height or download the latest snapshot with index([download here](https://t.iotex.me/mainnet-data-with-idx-latest)) to start your node which could be faster.
+This is because node is blocked on indexing blocks. You can either wait the indexing catch up to your node's height or download the latest snapshot with index([download here](https://t.iotex.me/mainnet-data-with-idx-latest)) to start your node which could be faster.
 
 
 ## Q: What if I see log like this when node height is not increasing (4)
 ```
-"project ID request rate exceeded\",\"data\":{\"rate\":{\"allowed_rps\":5,\"backoff_seconds\":30,\"current_rps\":13.133333333333333},\"see\":\"https://infura.io/docs/ethereum/json-rpc/ratelimits\"
+"project ID request rate exceeded"
+"see":"https://infura.io/docs/ethereum/json-rpc/ratelimits"
 ```
 This is because infura API got ratelimit, you need to change infura key in config.yaml and restart node:
 ```
@@ -66,7 +69,7 @@ Please contact us if you don't have an infura key.
 
 ## Q: What if I see log like this when node height is not increasing (5)
 ```
-msg":"Failed to commit the block."
+"Failed to commit the block."
 ```
 Please make sure your node is running the latest version and use correct configurations. If in that case, you still have this issue, please contact us directly.
 
