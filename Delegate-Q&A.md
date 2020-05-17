@@ -7,7 +7,11 @@ First make sure, you are selected in current epoch as block producers. You can c
 
 If you are elected as block producers, please check if your node is keeping up to current chain tip height. If not you can download latest snapshot to speed up the catch up process.
 
-If you are elected and your node is keeping up to chain tip height, probably your operator private key you set in config is not the same one you set in [member.iotex.io](member.iotex.io) delegate configuration. You should set it in config.yaml and restart your node:
+If you are elected and your node is keeping up to chain tip height, probably your operator private key you set in config is not the same one you set in [member.iotex.io](member.iotex.io) delegate configuration. 
+
+If you are using our upgrader, please run the [upgrader command](https://github.com/iotexproject/iotex-bootstrap#upgrade) again and follow the instructions to enter your correct operator private key.
+
+If you are not using our upgrader, you should set it in config.yaml and restart your node:
 ```
 chain:
   producerPrivKey: <SET YOUR PRIVATE KEY HERE>
