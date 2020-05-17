@@ -14,7 +14,9 @@ chain:
   # If you are a delegate, make sure producerPrivKey is the key for the operator address you have registered.
 ````
 
-If you don't have your operator key no more, you can set it to a new one in [member.iotex.io](member.iotex.io) with your owner key. If you lost your owner key, there is nothing your can do, so please make sure you keep your owner key safe.
+If you don't have your operator key any more, you can set it to a new one in [member.iotex.io](member.iotex.io) with your owner key under delegate configuration. You can generate a new key pair using `ioctl` command: `ioctl account create`
+
+If you lost your owner key, there is nothing your can do, so please make sure you keep your owner key safe.
 
 
 ## Q: Node height is not increasing
@@ -84,3 +86,7 @@ Please make sure your node is running the latest version and use correct configu
 "msg":"Error when subscribing a broadcast message.", "error":"subscription cancelled by calling sub.Cancel()"
 ```
 This is a Normal log message you shall see, when node stop/restart. There is nothing special about this log itself. It is more important what cause the node to stop/restart. It could be your maintenance engineer restart it. So please check the logs Before this log to get better understanding
+
+
+## Q: Why my delegate shows unhealthy on member.iotex.io?
+Please make sure you set your health endpoint correctly in member.iotex.io delegate configuration. And wait couple minutes to make sure website catch up the change.
