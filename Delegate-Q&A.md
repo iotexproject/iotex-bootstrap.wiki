@@ -56,6 +56,7 @@ Make sure your mount all the files and paths correctly when you run docker($IOTE
 
 In data folder, you should have these db files:  `candidate.index.db chain.db consensus.db index.db poll.db trie.db`. If you miss any of them, please download the latest snapshot.
 
+If you don't use upgrader or docker command we provided in iotex-bootstrap, please make sure you update all db paths in config.yaml to the right location if you don't put db files under `/var/data/`.
 
 ## Q: What if I see log like this when node height is not increasing (3)
 ```
