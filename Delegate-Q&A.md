@@ -70,13 +70,18 @@ This is because node is blocked on indexing blocks. You can either wait the inde
 "project ID request rate exceeded"
 "see":"https://infura.io/docs/ethereum/json-rpc/ratelimits"
 ```
-This is because infura API got ratelimit, you need to change infura key in config.yaml and restart node:
+This error shouldn't happen if your node block height is above `5165641`. Probably you are trying to sync from scratch(0 height). Before height `5165641`, IoTeX mainnet staking and election data is on Ethereum. And the error msg above is because infura API got ratelimit. You have 3 options to solve this error:
+1. (Recommended) Use our latest snapshot([with-index](https://t.iotex.me/mainnet-data-with-idx-latest) or [without-index](https://t.iotex.me/mainnet-data-latest)) to catch up so you don't need to get data from Ethereum.
+2. (Recommended) Download the complete legacy delegate election data so you can sync IoTeX chain from scratch and also don't need to get data from Ethereum:
+```
+curl -L https://storage.googleapis.com/blockchain-golden/poll.mainnet.tar.gz > $IOTEX_HOME/poll.tar.gz; tar -xzf $IOTEX_HOME/poll.tar.gz --directory $IOTEX_HOME/data
+```
+3. Change to use your own infura key with Ethereum archive mode supported or change the API endpoint to an Ethereum archive node which you can access with:
 ```
   committee:
     gravityChainAPIs:
       # please change the infura key to your key (e.g., https://mainnet.infura.io/v3/YOUR_KEY)
 ```
-Please contact us if you don't have an infura key.
 
 ## Q: What if I see log like this when node height is not increasing (5)
 ```
