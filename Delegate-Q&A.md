@@ -67,10 +67,13 @@ This is because node is blocked on indexing blocks. You can either wait the inde
 
 ## Q: What if I see log like this when node height is not increasing (4)
 ```
+401 Unauthorized account disabled\n\nfailed to execute callback with any client\ngithub.com/iotexproject/iotex-election/carrier.(*EthClientPool)
+```
+```
 "project ID request rate exceeded"
 "see":"https://infura.io/docs/ethereum/json-rpc/ratelimits"
 ```
-This error shouldn't happen if your node block height is above `5165641`. Probably you are trying to sync from scratch(0 height). Before height `5165641`, IoTeX mainnet staking and election data is on Ethereum. And the error msg above is because infura API got ratelimit. You have 3 options to solve this error:
+These two errors shouldn't happen if your node block height is above `5165641`. Probably you are trying to sync from scratch(0 height) or an earlier height. Before height `5165641`, IoTeX mainnet staking and election data is on Ethereum. And the error msg above is because infura API got ratelimit. You have 3 options to solve this error:
 1. (Recommended) Use our latest snapshot([with-index](https://t.iotex.me/mainnet-data-with-idx-latest) or [without-index](https://t.iotex.me/mainnet-data-latest)) to catch up so you don't need to get data from Ethereum.
 2. (Recommended) Download the complete legacy delegate election data so you can sync IoTeX chain from scratch and also don't need to get data from Ethereum:
 ```
